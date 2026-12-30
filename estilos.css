@@ -1,0 +1,246 @@
+@font-face {
+  font-family: Cancha;
+  src: local("Impact");
+  font-weight: 900;
+}
+:root {
+  --papel: #f7f6ee;
+  --negro: #18271e;
+  --gris: #68746a;
+  --borde: #d7dacd;
+  --amarillo: #ffdb47;
+}
+
+* { box-sizing: border-box }
+body {
+  max-width: 1192px;
+  margin: 0 auto;
+  padding: 0 36px 40px;
+  font: 16px Arial, sans-serif;
+  color: var(--negro);
+  background: var(--papel);
+}
+h1, h2, ol, p { margin: 0 }
+button, input { font: inherit; color: inherit }
+button, label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  transition: background-color .12s;
+}
+button:disabled { opacity: .5; cursor: default }
+button svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header, .titulo, .marcador, .acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  padding: 25px 0 20px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid;
+}
+h1, h2, #formato {
+  font-family: Cancha, "Arial Narrow", "Roboto Condensed", sans-serif;
+  text-transform: uppercase;
+  font-weight: 900;
+  line-height: 1;
+}
+h1 {
+  display: flex;
+  gap: 4px;
+  font-size: 50px;
+  letter-spacing: -1px;
+  transform: skew(-10deg);
+}
+h1 svg { width: 70px; transform: skew(10deg) }
+h2 { font-size: 32px; letter-spacing: .2px }
+#copiar, form button, #sortear {
+  min-height: 44px;
+  padding: 0 19px;
+  border-radius: 7px;
+  color: white;
+  background: var(--negro);
+}
+#copiar:hover:enabled, form button:hover { background: #304e3b }
+main { display: grid; grid-template-columns: 29% 1fr; gap: 4% }
+.titulo, .marcador { height: 42px; margin-bottom: 14px }
+#cuenta, .columnas, small, .marcador span {
+  font: bold 14px Consolas, monospace;
+  color: var(--gris);
+}
+form { display: flex; gap: 7px }
+#nombre {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #afb6a9;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: #fffefa;
+}
+form button { width: 46px; padding: 0; flex-shrink: 0; font-size: 26px; font-weight: 400 }
+#aviso:not(:empty) { color: #a2311d; margin-top: 8px; font-size: 14px }
+ol { padding: 0 }
+.columnas, li {
+  display: grid;
+  grid-template-columns: 31px 1fr 95px 34px;
+  align-items: center;
+  border-bottom: 1px solid var(--borde);
+}
+.columnas {
+  padding: 17px 0 7px;
+  letter-spacing: 1px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.columnas span:first-child { grid-column: 1 / 3 }
+.columnas span:last-child { text-align: center }
+li { min-height: 42px }
+li b { font-size: 16px; overflow-wrap: anywhere; padding: 3px 6px 3px 0 }
+small { font-size: 12px; font-weight: normal }
+.nivel { display: flex }
+.nivel button { width: 20%; height: 38px; border-radius: 3px }
+.nivel button::after {
+  content: "";
+  width: 15px;
+  height: 9px;
+  border-radius: 2px;
+  background: #d8dbcf;
+}
+.nivel .llena::after { background: #24734c }
+.nivel button:hover::after { background: #d39800 }
+.quitar { color: var(--gris); font-size: 22px; font-weight: 400; height: 38px; justify-content: end; padding-right: 3px }
+.quitar:hover { color: #b42d22 }
+#limpiar { margin-top: 14px; color: var(--gris); font-size: 14px; text-decoration: underline; text-underline-offset: 3px }
+
+.partido { container-type: inline-size }
+.marcador { display: grid; grid-template-columns: 1fr auto 1fr }
+.marcador div { display: flex; gap: 12px; align-items: center }
+.marcador div:last-child { flex-direction: row-reverse }
+.marcador h2 { display: flex; align-items: center; gap: 9px }
+.marcador h2::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: #f34a36;
+  border: 2px solid var(--negro);
+  border-radius: 50%;
+}
+.marcador div:last-child h2 { flex-direction: row-reverse }
+.marcador div:last-child h2::before { background: white }
+#formato { font-size: 22px }
+.cancha {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 740 / 465;
+  border-radius: 10px;
+  background: repeating-linear-gradient(90deg, #28784f 0 10%, #247049 10% 20%);
+  overflow: hidden;
+}
+.lineas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  color: #dcf8ce8c;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.ficha {
+  position: absolute;
+  width: 14%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-size: clamp(10px, 2.05cqw, 18px);
+  font-weight: bold;
+}
+.rojos { color: #ff4937; --tinta: #fffdf0 }
+.blancos { color: #fffdf1; --tinta: var(--negro) }
+.ficha svg {
+  display: block;
+  width: 8cqw;
+  margin: 0 auto .6cqw;
+  filter: drop-shadow(0 .35cqw 0 #112c2459);
+}
+.ficha text { font: bold 24px Arial, sans-serif }
+.ficha span {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: .25em .48em;
+  border-radius: 4px;
+  color: white;
+  background: #123b2c;
+}
+#cambio:not(:empty) { margin-top: 12px; font-weight: bold; text-align: center }
+.acciones { margin-top: 18px }
+label { font-size: 15px }
+#parejos { margin: 0; accent-color: #20623e; width: 19px; height: 19px; cursor: pointer }
+#sortear {
+  min-height: 48px;
+  background: var(--amarillo);
+  color: var(--negro);
+  border: 2px solid;
+  box-shadow: 0 3px;
+}
+#sortear:hover:enabled { background: #ffe879 }
+#sortear:active:enabled { transform: translateY(3px); box-shadow: none }
+@media (max-width: 960px) {
+  body { padding: 0 24px 32px }
+  main { grid-template-columns: 264px 1fr; gap: 26px }
+}
+@media (max-width: 780px) {
+  body { max-width: 640px; padding-inline: 16px }
+  main { display: flex; flex-direction: column-reverse; gap: 32px }
+  header { padding: 16px 0; margin-bottom: 13px }
+  h1 { font-size: 37px }
+  h1 svg { width: 49px }
+  h2 { font-size: 26px }
+  #copiar, #sortear { padding-inline: 13px; font-size: 14px; gap: 7px; min-height: 41px }
+  .titulo, .marcador { margin-bottom: 8px; height: 36px }
+  .acciones { margin-top: 12px }
+  label { font-size: 14px; gap: 6px }
+  .columnas, li { grid-template-columns: 30px 1fr 120px 36px }
+  li { min-height: 46px }
+  .nivel button::after { width: 19px; height: 11px }
+}
+@container (max-width: 590px) {
+  #formato { font-size: 18px }
+  .marcador div { gap: 6px }
+  .marcador h2 { gap: 6px; font-size: 22px }
+  .marcador h2::before { width: 12px; height: 12px }
+  .marcador span { font-size: 12px }
+}
+@container (max-width: 460px) {
+  .marcador { height: 46px }
+  .marcador div, .marcador div:last-child { flex-direction: column; gap: 3px; align-items: start }
+  .marcador div:last-child { align-items: end }
+  .marcador h2 { font-size: 19px }
+  .ficha span { padding: .15em .3em }
+  .ficha svg { width: 9cqw }
+}
+@media (max-width: 390px) {
+  h1 { font-size: 29px }
+  h1 svg { width: 40px }
+  #sortear, #copiar, label { font-size: 13px }
+  #sortear, #copiar { padding-inline: 8px }
+}
